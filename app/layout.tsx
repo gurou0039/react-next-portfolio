@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import { profile } from "@/data/profile";
+import "./globals.css";
+
+// 標準教材は要求時に表示します。SDK内部のcatchに静的生成の制御を渡しません。
+export const dynamic = "force-dynamic";
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${profile.name} | Web & 3D ポートフォリオ`,
+    template: `%s | ${profile.name}`,
+  },
+  description: profile.introduction,
+  openGraph: {
+    type: "website",
+    locale: "ja_JP",
+    siteName: `${profile.name}のポートフォリオ`,
+    images: [{ url: "/images/bronze-ribbon.webp", width: 1440, height: 960 }],
+  },
+};
+
+type RootLayoutProps = {
+  children: ReactNode;
+};
+
+export default function RootLayout({ children }: RootLayoutProps) {
+  return (
+    <html lang="ja">
+      <body>
+        <a className="skipLink" href="#main-content">
+          本文へ移動
+        </a>
+        <div className="siteFrame">
+          <SiteHeader />
+          <main id="main-content">{children}</main>
+          <SiteFooter />
+        </div>
+      </body>
+    </html>
+  );
+}

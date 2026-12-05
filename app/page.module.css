@@ -1,0 +1,85 @@
+.hero {
+  display: grid;
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 5.5rem);
+  padding-block: clamp(3rem, 5.8vw, 5.25rem);
+}
+
+.heroCopy { min-width: 0; }
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1.3rem;
+  color: var(--color-accent);
+  font: 600 0.8125rem / 1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  width: 1.6rem;
+  height: 1px;
+  background: currentColor;
+  content: "";
+}
+
+.name {
+  margin: 0;
+  font: 800 clamp(2.65rem, 5.4vw, 5.25rem) / 0.91 var(--font-display);
+  letter-spacing: -0.075em;
+  overflow-wrap: anywhere;
+}
+
+.period { color: var(--color-accent); }
+
+.role { margin: 1.45rem 0 0; font-size: 0.9375rem; font-weight: 650; }
+.introduction { max-width: 29rem; margin: 1.05rem 0 0; color: var(--color-muted); line-height: 2; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.7rem; }
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.3rem;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 150ms, border-color 150ms, color 150ms;
+}
+
+.actions .primaryLink { border-color: var(--color-accent); background: var(--color-accent); color: #16110e; }
+.primaryLink:hover { background: #ffd0a7; border-color: #ffd0a7; }
+.secondaryLink:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
+.visual {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 0.65rem;
+  background: #141c26;
+}
+
+.heroImage { width: 100%; height: auto; }
+
+.section { border-top: 1px solid var(--color-border); padding-block: 2.2rem clamp(3rem, 6vw, 5rem); }
+.sectionHeader { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.25rem; margin-bottom: 1.4rem; }
+.sectionHeader h2 { margin: 0; font-size: clamp(1.55rem, 3vw, 2rem); line-height: 1.3; }
+.sectionHeader a { color: var(--color-accent); font-size: 0.875rem; text-decoration: none; }
+.sectionHeader a:hover { text-decoration: underline; }
+.workGrid { display: grid; gap: 1.25rem; }
+
+@media (min-width: 48rem) {
+  .hero { grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); }
+  .workGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 30rem) {
+  .role { font-size: 0.875rem; }
+  .actions a { padding-inline: 0.8rem; }
+}

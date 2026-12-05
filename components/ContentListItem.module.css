@@ -1,0 +1,27 @@
+.work {
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 0.65rem;
+  background: var(--color-surface);
+  transition: border-color 150ms;
+}
+
+.work:hover { border-color: var(--color-accent); }
+.workLink { display: block; height: 100%; border-radius: inherit; text-decoration: none; }
+.workImage { width: 100%; height: auto; aspect-ratio: 5 / 3; border-radius: 0.6rem 0.6rem 0 0; object-fit: cover; }
+.workBody { padding: 1.25rem clamp(1rem, 3vw, 1.65rem) 1.4rem; }
+.title { margin: 0; font-size: clamp(1.15rem, 2.3vw, 1.45rem); line-height: 1.45; overflow-wrap: anywhere; }
+.description { margin: 0.45rem 0 0; color: var(--color-muted); font-size: 0.9375rem; overflow-wrap: anywhere; }
+
+.post { border-top: 1px solid var(--color-border); }
+.post:last-child { border-bottom: 1px solid var(--color-border); }
+.postLink { display: grid; gap: 0.5rem; align-items: start; padding: 1.2rem 0; text-decoration: none; }
+.postLink:hover .title, .workLink:hover .title { color: var(--color-accent); }
+.date { padding-top: 0.15rem; color: var(--color-accent); font: 500 0.8125rem / 1.7 var(--font-mono); }
+.postImage { width: min(100%, 24rem); height: auto; aspect-ratio: 16 / 9; margin-top: 0.5rem; border-radius: 0.35rem; object-fit: cover; }
+
+@media (min-width: 48rem) {
+  .postLink { grid-template-columns: 8rem minmax(0, 1fr); gap: 1.25rem; }
+  .postLink:has(.postImage) { grid-template-columns: 8rem minmax(0, 1fr) 13rem; }
+  .postImage { margin-top: 0; }
+}

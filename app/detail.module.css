@@ -1,0 +1,10 @@
+.page { padding-block: clamp(3rem, 8vw, 6rem); }
+.article { width: min(100%, 48rem); margin-inline: auto; }
+.header { border-bottom: 1px solid var(--color-border); padding-bottom: 2rem; }
+.backLink { display: inline-block; margin-bottom: 1.7rem; color: var(--color-accent); font-size: 0.875rem; }
+.header time { display: block; margin-bottom: 0.5rem; color: var(--color-muted); font: 500 0.875rem / 1.6 var(--font-mono); }
+.header h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.75rem); line-height: 1.2; letter-spacing: -0.035em; overflow-wrap: anywhere; }
+.description { margin: 1rem 0 0; color: var(--color-muted); font-size: 1.05rem; overflow-wrap: anywhere; }
+.thumbnail { width: 100%; height: auto; margin-top: 2rem; border: 1px solid var(--color-border); border-radius: 0.5rem; }
+.content { padding-top: 1.4rem; font-size: 1.05rem; line-height: 1.95; }
+.content a { color: var(--color-accent); }
